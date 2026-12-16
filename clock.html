@@ -5,90 +5,179 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SRphysics Paper Class Clock</title>
 <style>
+  /* ---------- Theme variables ---------- */
+  :root {
+    --brand: #e3cb92;
+    --time: #ead7a6;
+    --accent: #b8975a;
+    --muted: #a996c0;
+    --btn-fg: #d9c18a;
+    --btn-border: rgba(217,193,138,.35);
+    --btn-bg: rgba(255,255,255,.03);
+    --btn-hover: rgba(217,193,138,.08);
+
+    --dial0: #4a2272; --dial1: #2f1250; --dial2: #170827;
+    --case-inner: #120620;
+    --sunray: #ffffff; --sunray-op: .035;
+    --track: #d9c18a;
+    --numeral: #e3cb92;
+    --dial-title: #e3cb92;
+    --dial-sub: #a996c0;
+    --dial-utc: #8a7aa3;
+    --sec: #e6cf96;
+
+    --hl0: #f4e2b2; --hl1: #d4b26c;
+    --hd0: #a88445; --hd1: #7a5c26;
+    --gf0: #ecd49a; --gf1: #b8924e;
+
+    --shadow-op: .5; --case-shadow-op: .55;
+
+    --ring: rgba(190,120,255,.5);
+    --ring-glow1: rgba(170,90,255,.45);
+    --ring-glow2: rgba(170,90,255,.25);
+    --blend: screen;
+    --blob-op: .35;
+    --c1: #8f3dff; --c2: #d43dff; --c3: #e8b84a; --c4: #5a4dff;
+  }
+  body.light {
+    --brand: #4a2370;
+    --time: #35164f;
+    --accent: #9c7a3c;
+    --muted: #6f5a8c;
+    --btn-fg: #4a2370;
+    --btn-border: rgba(74,35,112,.3);
+    --btn-bg: rgba(255,255,255,.55);
+    --btn-hover: rgba(255,255,255,.9);
+
+    --dial0: #ffffff; --dial1: #f5effb; --dial2: #e4d8f0;
+    --case-inner: #efe6f7;
+    --sunray: #4a2272; --sunray-op: .05;
+    --track: #8c6a2c;
+    --numeral: #3a1a5c;
+    --dial-title: #3a1a5c;
+    --dial-sub: #7a6596;
+    --dial-utc: #9a8ab3;
+    --sec: #9c7a3c;
+
+    --hl0: #d9b46a; --hl1: #b8924e;
+    --hd0: #7d5f2a; --hd1: #5a4218;
+    --gf0: #d4b26c; --gf1: #8c6a2c;
+
+    --shadow-op: .28; --case-shadow-op: .22;
+
+    --ring: rgba(140,70,220,.4);
+    --ring-glow1: rgba(150,80,230,.3);
+    --ring-glow2: rgba(150,80,230,.15);
+    --blend: multiply;
+    --blob-op: .28;
+    --c1: #c9a3ff; --c2: #f2a6ff; --c3: #f3d58a; --c4: #a9b2ff;
+  }
+
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { height: 100%; }
   body {
     font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
-    background:
-      radial-gradient(ellipse at 50% 40%, #2c1247 0%, #1a0a2c 55%, #0d0518 100%);
-    color: #d9c18a;
     min-height: 100vh;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
     overflow: hidden; user-select: none;
+    background: #0d0518;
   }
+
+  /* Cross-fading backgrounds */
+  .bg { position: fixed; inset: 0; z-index: 0; transition: opacity .7s ease; pointer-events: none; }
+  .bg.dark  { background: radial-gradient(ellipse at 50% 40%, #2c1247 0%, #1a0a2c 55%, #0d0518 100%); }
+  .bg.light { background: radial-gradient(ellipse at 50% 40%, #fdfbff 0%, #f1e9f9 55%, #e0d2ef 100%); opacity: 0; }
+  body.light .bg.light { opacity: 1; }
 
   /* Subtle background neon */
   .neon { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
   .neon span {
-    position: absolute; border-radius: 50%; filter: blur(70px); opacity: .35;
-    mix-blend-mode: screen; will-change: transform;
+    position: absolute; border-radius: 50%; filter: blur(70px);
+    opacity: var(--blob-op); mix-blend-mode: var(--blend); will-change: transform;
+    transition: opacity .7s;
   }
   .neon .n1 { width: 45vmax; height: 45vmax; left: -12vmax; top: -10vmax;
-    background: radial-gradient(circle, #8f3dff 0%, transparent 65%); animation: drift1 22s ease-in-out infinite alternate; }
+    background: radial-gradient(circle, var(--c1) 0%, transparent 65%); animation: drift1 22s ease-in-out infinite alternate; }
   .neon .n2 { width: 40vmax; height: 40vmax; right: -12vmax; bottom: -12vmax;
-    background: radial-gradient(circle, #d43dff 0%, transparent 65%); animation: drift2 26s ease-in-out infinite alternate; }
-  .neon .n3 { width: 30vmax; height: 30vmax; right: 5vmax; top: -8vmax; opacity: .18;
-    background: radial-gradient(circle, #e8b84a 0%, transparent 65%); animation: drift3 30s ease-in-out infinite alternate; }
-  .neon .n4 { width: 32vmax; height: 32vmax; left: 4vmax; bottom: -10vmax; opacity: .22;
-    background: radial-gradient(circle, #5a4dff 0%, transparent 65%); animation: drift1 28s ease-in-out infinite alternate-reverse; }
+    background: radial-gradient(circle, var(--c2) 0%, transparent 65%); animation: drift2 26s ease-in-out infinite alternate; }
+  .neon .n3 { width: 30vmax; height: 30vmax; right: 5vmax; top: -8vmax;
+    background: radial-gradient(circle, var(--c3) 0%, transparent 65%); animation: drift3 30s ease-in-out infinite alternate; }
+  .neon .n4 { width: 32vmax; height: 32vmax; left: 4vmax; bottom: -10vmax;
+    background: radial-gradient(circle, var(--c4) 0%, transparent 65%); animation: drift1 28s ease-in-out infinite alternate-reverse; }
   @keyframes drift1 { from { transform: translate(0,0) scale(1); } to { transform: translate(14vw, 10vh) scale(1.15); } }
   @keyframes drift2 { from { transform: translate(0,0) scale(1.1); } to { transform: translate(-16vw, -12vh) scale(.95); } }
   @keyframes drift3 { from { transform: translate(0,0) scale(.9); } to { transform: translate(-20vw, 14vh) scale(1.1); } }
 
   header, .clock-wrap, .digital { position: relative; z-index: 1; }
-  .clock-wrap::before {
-    content: ""; position: absolute; inset: -2.5%; border-radius: 50%;
-    border: 1px solid rgba(190,120,255,.5);
-    box-shadow: 0 0 18px rgba(170,90,255,.45), 0 0 50px rgba(170,90,255,.25), inset 0 0 18px rgba(170,90,255,.25);
-    animation: neonPulse 4s ease-in-out infinite; pointer-events: none;
-  }
-  @keyframes neonPulse { 0%,100% { opacity: .45; } 50% { opacity: 1; } }
 
   header { text-align: center; margin-bottom: 3vh; }
   .brand {
     font-size: clamp(16px, 3vh, 34px);
-    font-weight: 300;
-    letter-spacing: .32em;
-    text-transform: uppercase;
-    color: #e3cb92;
+    font-weight: 300; letter-spacing: .32em; text-transform: uppercase;
+    color: var(--brand); transition: color .6s;
   }
   .brand b { font-weight: 600; letter-spacing: .18em; }
   .rule {
     width: clamp(60px, 10vh, 120px); height: 1px; margin: 1.2vh auto 0;
-    background: linear-gradient(90deg, transparent, #b8975a, transparent);
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
   }
 
-  .clock-wrap { width: min(86vw, 60vh); aspect-ratio: 1; cursor: default; }
-  svg { width: 100%; height: 100%; display: block; }
+  .clock-wrap { width: min(86vw, 60vh); aspect-ratio: 1; }
+  .clock-wrap::before {
+    content: ""; position: absolute; inset: -2.5%; border-radius: 50%;
+    border: 1px solid var(--ring);
+    box-shadow: 0 0 18px var(--ring-glow1), 0 0 50px var(--ring-glow2), inset 0 0 18px var(--ring-glow2);
+    animation: neonPulse 4s ease-in-out infinite; pointer-events: none;
+  }
+  @keyframes neonPulse { 0%,100% { opacity: .45; } 50% { opacity: 1; } }
+  .clock-wrap svg { width: 100%; height: 100%; display: block; }
+
+  /* SVG theming */
+  .s-d0 { stop-color: var(--dial0); } .s-d1 { stop-color: var(--dial1); } .s-d2 { stop-color: var(--dial2); }
+  .s-hl0 { stop-color: var(--hl0); } .s-hl1 { stop-color: var(--hl1); }
+  .s-hd0 { stop-color: var(--hd0); } .s-hd1 { stop-color: var(--hd1); }
+  .s-gf0 { stop-color: var(--gf0); } .s-gf1 { stop-color: var(--gf1); }
+  .case-inner { fill: var(--case-inner); }
+  #sunray { opacity: var(--sunray-op); }
+  #sunray line { stroke: var(--sunray); }
+  .trk { stroke: var(--track); }
+  .num { fill: var(--numeral); }
+  .t-title { fill: var(--dial-title); }
+  .t-sub { fill: var(--dial-sub); }
+  .t-utc { fill: var(--dial-utc); }
+  .sec-line { stroke: var(--sec); }
+  .sec-tail { stroke: var(--sec); }
+  .hs { flood-opacity: var(--shadow-op); }
+  .cs { flood-opacity: var(--case-shadow-op); }
+  .num, .t-title, .t-sub, .t-utc, .case-inner { transition: fill .6s; }
 
   .digital { margin-top: 3vh; text-align: center; }
   #dtime {
     font-size: clamp(22px, 4.6vh, 54px);
-    font-weight: 200;
-    letter-spacing: .12em;
-    color: #ead7a6;
-    font-variant-numeric: tabular-nums;
+    font-weight: 200; letter-spacing: .12em;
+    color: var(--time); font-variant-numeric: tabular-nums; transition: color .6s;
   }
-  #dtime small { font-size: .45em; letter-spacing: .2em; margin-left: .4em; color: #b8975a; font-weight: 400; }
+  #dtime small { font-size: .45em; letter-spacing: .2em; margin-left: .4em; color: var(--accent); font-weight: 400; }
   #ddate {
     font-size: clamp(11px, 1.8vh, 19px);
     font-weight: 300; letter-spacing: .18em; text-transform: uppercase;
-    color: #a996c0; margin-top: 1vh;
+    color: var(--muted); margin-top: 1vh; transition: color .6s;
   }
 
-  #fsBtn {
-    position: fixed; right: 22px; bottom: 22px;
+  /* Controls */
+  .controls { position: fixed; right: 22px; bottom: 22px; z-index: 5; display: flex; gap: 10px; transition: opacity .6s; }
+  .controls button {
     display: flex; align-items: center; gap: 8px;
     padding: 8px 14px; border-radius: 4px; cursor: pointer;
     font: 400 12px "Segoe UI", "Helvetica Neue", Arial, sans-serif;
     letter-spacing: .15em; text-transform: uppercase;
-    color: #d9c18a; background: rgba(255,255,255,.03);
-    border: 1px solid rgba(217,193,138,.35);
-    transition: opacity .6s, border-color .2s, background .2s;
+    color: var(--btn-fg); background: var(--btn-bg);
+    border: 1px solid var(--btn-border); backdrop-filter: blur(6px);
+    transition: border-color .2s, background .2s, color .6s;
   }
-  #fsBtn:hover { border-color: #d9c18a; background: rgba(217,193,138,.08); }
-  #fsBtn svg { width: 14px; height: 14px; }
-  body.idle #fsBtn { opacity: 0; pointer-events: none; }
+  .controls button:hover { border-color: var(--btn-fg); background: var(--btn-hover); }
+  .controls svg { width: 14px; height: 14px; }
+  body.idle .controls { opacity: 0; pointer-events: none; }
   body.idle { cursor: none; }
 
   body.fs .clock-wrap { width: min(90vw, 66vh); }
@@ -96,6 +185,8 @@
 </head>
 <body>
 
+<div class="bg dark"></div>
+<div class="bg light"></div>
 <div class="neon"><span class="n1"></span><span class="n2"></span><span class="n3"></span><span class="n4"></span></div>
 
 <header>
@@ -106,7 +197,6 @@
 <div class="clock-wrap" id="clockWrap">
 <svg viewBox="-200 -200 400 400" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <!-- Brushed gold -->
     <linearGradient id="bezel" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0"   stop-color="#f1dca6"/>
       <stop offset=".35" stop-color="#b8924e"/>
@@ -115,38 +205,36 @@
       <stop offset="1"   stop-color="#9c7a3c"/>
     </linearGradient>
     <linearGradient id="goldFlat" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#ecd49a"/>
-      <stop offset="1" stop-color="#b8924e"/>
+      <stop offset="0" class="s-gf0"/>
+      <stop offset="1" class="s-gf1"/>
     </linearGradient>
-    <!-- Hand facets: light half / dark half -->
     <linearGradient id="handLight" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#f4e2b2"/><stop offset="1" stop-color="#d4b26c"/>
+      <stop offset="0" class="s-hl0"/><stop offset="1" class="s-hl1"/>
     </linearGradient>
     <linearGradient id="handDark" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#a88445"/><stop offset="1" stop-color="#7a5c26"/>
+      <stop offset="0" class="s-hd0"/><stop offset="1" class="s-hd1"/>
     </linearGradient>
-    <!-- Amethyst dial -->
     <radialGradient id="dial" cx=".5" cy=".42" r=".62">
-      <stop offset="0"   stop-color="#4a2272"/>
-      <stop offset=".55" stop-color="#2f1250"/>
-      <stop offset="1"   stop-color="#170827"/>
+      <stop offset="0"   class="s-d0"/>
+      <stop offset=".55" class="s-d1"/>
+      <stop offset="1"   class="s-d2"/>
     </radialGradient>
     <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#fff" stop-opacity=".07"/>
+      <stop offset="0" stop-color="#fff" stop-opacity=".08"/>
       <stop offset=".5" stop-color="#fff" stop-opacity="0"/>
     </linearGradient>
     <filter id="handShadow" x="-50%" y="-50%" width="200%" height="200%">
-      <feDropShadow dx="1.5" dy="3" stdDeviation="2.2" flood-color="#000" flood-opacity=".5"/>
+      <feDropShadow class="hs" dx="1.5" dy="3" stdDeviation="2.2" flood-color="#000"/>
     </filter>
     <filter id="caseShadow" x="-20%" y="-20%" width="140%" height="140%">
-      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#000" flood-opacity=".55"/>
+      <feDropShadow class="cs" dx="0" dy="10" stdDeviation="12" flood-color="#1a0a2c"/>
     </filter>
     <clipPath id="dialClip"><circle r="182"/></clipPath>
   </defs>
 
   <!-- Case & bezel -->
   <circle r="196" fill="url(#bezel)" filter="url(#caseShadow)"/>
-  <circle r="188" fill="#120620"/>
+  <circle r="188" class="case-inner"/>
   <circle r="186" fill="none" stroke="#b8924e" stroke-width=".8" opacity=".7"/>
   <circle r="182" fill="url(#dial)"/>
 
@@ -154,42 +242,42 @@
   <g id="sunray" clip-path="url(#dialClip)"></g>
 
   <!-- Chapter ring -->
-  <circle r="170" fill="none" stroke="#d9c18a" stroke-width=".5" opacity=".35"/>
+  <circle r="170" fill="none" class="trk" stroke-width=".5" opacity=".35"/>
   <g id="minuteTrack"></g>
   <g id="indices"></g>
   <g id="numerals"></g>
 
   <!-- Dial text -->
-  <text y="-66" text-anchor="middle" font-size="13" font-weight="600" letter-spacing="3"
-        font-family="Segoe UI, Helvetica Neue, Arial" fill="#e3cb92">SRphysics</text>
-  <text y="-52" text-anchor="middle" font-size="6.5" font-weight="400" letter-spacing="3.2"
-        font-family="Segoe UI, Helvetica Neue, Arial" fill="#a996c0">PAPER CLASS</text>
-  <text y="60" text-anchor="middle" font-size="6.5" font-weight="400" letter-spacing="3.2"
-        font-family="Segoe UI, Helvetica Neue, Arial" fill="#a996c0">SRI LANKA</text>
-  <text y="72" text-anchor="middle" font-size="5.5" font-weight="300" letter-spacing="2.2"
-        font-family="Segoe UI, Helvetica Neue, Arial" fill="#8a7aa3">UTC +05:30</text>
+  <text class="t-title" y="-66" text-anchor="middle" font-size="13" font-weight="600" letter-spacing="3"
+        font-family="Segoe UI, Helvetica Neue, Arial">SRphysics</text>
+  <text class="t-sub" y="-52" text-anchor="middle" font-size="6.5" font-weight="400" letter-spacing="3.2"
+        font-family="Segoe UI, Helvetica Neue, Arial">PAPER CLASS</text>
+  <text class="t-sub" y="60" text-anchor="middle" font-size="6.5" font-weight="400" letter-spacing="3.2"
+        font-family="Segoe UI, Helvetica Neue, Arial">SRI LANKA</text>
+  <text class="t-utc" y="72" text-anchor="middle" font-size="5.5" font-weight="300" letter-spacing="2.2"
+        font-family="Segoe UI, Helvetica Neue, Arial">UTC +05:30</text>
 
-  <!-- Hour hand (dauphine) -->
+  <!-- Hour hand -->
   <g id="hourHand" filter="url(#handShadow)">
     <path d="M 0 -100 L -7 0 L 0 16 Z" fill="url(#handLight)"/>
     <path d="M 0 -100 L 7 0 L 0 16 Z" fill="url(#handDark)"/>
   </g>
-  <!-- Minute hand (dauphine) -->
+  <!-- Minute hand -->
   <g id="minHand" filter="url(#handShadow)">
     <path d="M 0 -158 L -5.5 0 L 0 18 Z" fill="url(#handLight)"/>
     <path d="M 0 -158 L 5.5 0 L 0 18 Z" fill="url(#handDark)"/>
   </g>
   <!-- Seconds hand -->
   <g id="secHand" filter="url(#handShadow)">
-    <line x1="0" y1="40" x2="0" y2="-170" stroke="#e6cf96" stroke-width="1.1" stroke-linecap="round"/>
-    <circle cy="30" r="4" fill="none" stroke="#e6cf96" stroke-width="1.6"/>
+    <line class="sec-line" x1="0" y1="40" x2="0" y2="-170" stroke-width="1.1" stroke-linecap="round"/>
+    <circle class="sec-tail" cy="30" r="4" fill="none" stroke-width="1.6"/>
   </g>
 
   <!-- Center pinion -->
   <circle r="7" fill="url(#bezel)"/>
   <circle r="2.4" fill="#2a1240"/>
 
-  <!-- Crystal glass reflection -->
+  <!-- Glass reflection -->
   <path d="M -182 0 A 182 182 0 0 1 182 0 Q 0 -40 -182 0 Z" fill="url(#glass)" pointer-events="none"/>
 </svg>
 </div>
@@ -199,12 +287,18 @@
   <div id="ddate">&nbsp;</div>
 </div>
 
-<button id="fsBtn" aria-label="Toggle full screen">
-  <svg id="fsIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-    <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>
-  </svg>
-  <span id="fsLabel">Full screen</span>
-</button>
+<div class="controls">
+  <button id="themeBtn" aria-label="Toggle light or dark mode">
+    <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></svg>
+    <span id="themeLabel">Light</span>
+  </button>
+  <button id="fsBtn" aria-label="Toggle full screen">
+    <svg id="fsIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+      <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>
+    </svg>
+    <span id="fsLabel">Full screen</span>
+  </button>
+</div>
 
 <script>
 (function () {
@@ -212,11 +306,11 @@
   const el = (tag, attrs) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; };
   const pt = (deg, r) => { const a = deg * Math.PI / 180; return [r * Math.sin(a), -r * Math.cos(a)]; };
 
-  // Subtle sunray dial finish
+  // Sunray dial finish
   const sunray = document.getElementById("sunray");
   for (let i = 0; i < 240; i++) {
     const [x, y] = pt(i * 1.5, 190);
-    sunray.appendChild(el("line", { x1: 0, y1: 0, x2: x, y2: y, stroke: "#fff", "stroke-width": 0.5, opacity: i % 2 ? 0.018 : 0.035 }));
+    sunray.appendChild(el("line", { x1: 0, y1: 0, x2: x, y2: y, "stroke-width": 0.5, opacity: i % 2 ? 0.5 : 1 }));
   }
 
   // Minute track
@@ -224,32 +318,30 @@
   for (let i = 0; i < 60; i++) {
     if (i % 5 === 0) continue;
     const [x1, y1] = pt(i * 6, 170), [x2, y2] = pt(i * 6, 163);
-    track.appendChild(el("line", { x1, y1, x2, y2, stroke: "#d9c18a", "stroke-width": 0.9, opacity: 0.65 }));
+    track.appendChild(el("line", { x1, y1, x2, y2, class: "trk", "stroke-width": 0.9, opacity: 0.65 }));
   }
 
   // Applied baton indices
   const indices = document.getElementById("indices");
   for (let h = 0; h < 12; h++) {
-    const deg = h * 30;
-    const g = el("g", { transform: `rotate(${deg})` });
+    const g = el("g", { transform: `rotate(${h * 30})` });
     if (h === 0) {
       g.appendChild(el("rect", { x: -6.5, y: -168, width: 4.5, height: 26, fill: "url(#goldFlat)" }));
       g.appendChild(el("rect", { x: 2, y: -168, width: 4.5, height: 26, fill: "url(#goldFlat)" }));
     } else {
       const big = h % 3 === 0;
       g.appendChild(el("rect", { x: big ? -3 : -2.2, y: -168, width: big ? 6 : 4.4, height: big ? 24 : 18, fill: "url(#goldFlat)" }));
-      // fine highlight line for an applied-metal look
       g.appendChild(el("rect", { x: -0.3, y: -167, width: 0.6, height: big ? 22 : 16, fill: "#fff6dc", opacity: 0.55 }));
     }
     indices.appendChild(g);
   }
 
-  // Slim numerals at 12, 3, 6, 9
+  // Numerals 12, 3, 6, 9
   const numerals = document.getElementById("numerals");
   [[0, "12"], [90, "3"], [180, "6"], [270, "9"]].forEach(([deg, txt]) => {
     const [x, y] = pt(deg, 124);
-    const t = el("text", { x, y, "text-anchor": "middle", "dominant-baseline": "central", "font-size": 26,
-      "font-weight": 300, "font-family": "Segoe UI, Helvetica Neue, Arial", fill: "#e3cb92", "letter-spacing": 1 });
+    const t = el("text", { x, y, class: "num", "text-anchor": "middle", "dominant-baseline": "central",
+      "font-size": 26, "font-weight": 300, "font-family": "Segoe UI, Helvetica Neue, Arial", "letter-spacing": 1 });
     t.textContent = txt;
     numerals.appendChild(t);
   });
@@ -272,7 +364,6 @@
     secHand.setAttribute("transform", `rotate(${sec * 6})`);
     minHand.setAttribute("transform", `rotate(${min * 6})`);
     hourHand.setAttribute("transform", `rotate(${hr * 30})`);
-
     if (s !== lastSec) {
       lastSec = s;
       const h12 = h % 12 === 0 ? 12 : h % 12;
@@ -283,10 +374,26 @@
   }
   requestAnimationFrame(tick);
 
+  // Light / dark toggle
+  const themeIcon = document.getElementById("themeIcon");
+  const themeLabel = document.getElementById("themeLabel");
+  const SUN = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';
+  const MOON = '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>';
+  function applyTheme(light) {
+    document.body.classList.toggle("light", light);
+    themeIcon.innerHTML = light ? MOON : SUN;
+    themeLabel.textContent = light ? "Dark" : "Light";
+    try { localStorage.setItem("srp-clock-theme", light ? "light" : "dark"); } catch (e) {}
+  }
+  let saved = null;
+  try { saved = localStorage.getItem("srp-clock-theme"); } catch (e) {}
+  applyTheme(saved === "light");
+  function toggleTheme() { applyTheme(!document.body.classList.contains("light")); }
+  document.getElementById("themeBtn").addEventListener("click", toggleTheme);
+
   // Full screen
-  const btn = document.getElementById("fsBtn");
-  const label = document.getElementById("fsLabel");
-  const icon = document.getElementById("fsIcon");
+  const fsLabel = document.getElementById("fsLabel");
+  const fsIcon = document.getElementById("fsIcon");
   const isFS = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
   function toggleFS() {
     const d = document.documentElement;
@@ -296,14 +403,17 @@
   function onFSChange() {
     const fs = isFS();
     document.body.classList.toggle("fs", fs);
-    label.textContent = fs ? "Exit" : "Full screen";
-    icon.innerHTML = fs
+    fsLabel.textContent = fs ? "Exit" : "Full screen";
+    fsIcon.innerHTML = fs
       ? '<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>'
       : '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>';
   }
-  btn.addEventListener("click", toggleFS);
+  document.getElementById("fsBtn").addEventListener("click", toggleFS);
   document.getElementById("clockWrap").addEventListener("dblclick", toggleFS);
-  document.addEventListener("keydown", e => { if (e.key === "f" || e.key === "F") toggleFS(); });
+  document.addEventListener("keydown", e => {
+    if (e.key === "f" || e.key === "F") toggleFS();
+    if (e.key === "l" || e.key === "L") toggleTheme();
+  });
   document.addEventListener("fullscreenchange", onFSChange);
   document.addEventListener("webkitfullscreenchange", onFSChange);
 
