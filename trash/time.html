@@ -122,8 +122,8 @@ button{font:inherit;cursor:pointer}
 .rp .who .tag{display:none}
 .rp .body{margin-block:auto;display:flex;flex-direction:column;gap:20px;width:100%}
 .cards{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:stretch;width:100%}
-.cards.one{grid-template-columns:minmax(0,1480px);justify-content:center}
-.cards.big{grid-template-columns:minmax(0,1480px);justify-content:center}
+.cards.one{grid-template-columns:minmax(0,1720px);justify-content:center}
+.cards.big{grid-template-columns:minmax(0,1720px);justify-content:center}
 .card{background:var(--card);border:2px solid var(--line);border-radius:30px;padding:44px 48px;box-shadow:0 26px 64px -26px rgb(0 0 0/.55);display:flex;flex-direction:column;justify-content:center}
 .pill{display:inline-block;align-self:flex-start;color:#fff;font-weight:800;font-size:23px;padding:10px 26px;border-radius:99px}
 .pill.si{background:var(--grad)}.pill.en{background:var(--char)}
@@ -135,7 +135,8 @@ button{font:inherit;cursor:pointer}
 .first{font-weight:800;font-size:35px;line-height:1.25;margin-top:4px}
 .wk{margin-top:28px;padding-top:24px;border-top:2px solid var(--line)}
 .rec-grid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:10px}
-.rec-grid.two{grid-template-columns:1fr 1fr;gap:36px;align-items:end}
+.rec-grid.two{grid-template-columns:auto auto;justify-content:start;column-gap:72px;align-items:end}
+.rec-grid.two .rec + .rec{padding-left:72px;border-left:2px solid var(--line)}
 .rec{margin-top:4px}
 .rec .d{display:block;font-weight:700;font-size:30px;color:var(--ink)}
 .rec .t{display:block;font:900 88px/1.06 Montserrat,sans-serif;color:var(--red);white-space:nowrap;letter-spacing:-.02em}
@@ -149,7 +150,7 @@ button{font:inherit;cursor:pointer}
 .one .first{font-size:44px}
 .one .rec .d{font-size:40px}
 .one .rec .t{font-size:158px}
-.one .rec-grid.two .rec .t{font-size:120px}
+.one .rec-grid.two .rec .t{font-size:108px}
 .one .week span{font-size:25px;padding:15px 0}
 .big .card{padding:56px 72px}
 .big .pill{font-size:28px;padding:12px 32px}
