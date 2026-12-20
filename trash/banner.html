@@ -1,112 +1,78 @@
 <!DOCTYPE html>
-<html lang="si">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>පන්තිවලට සම්බන්ධ වීමට සහ Resources ලබා ගැනීමට</title>
+<title>srphysics.lk (student portal)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Noto+Sans+Sinhala:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;
-  --bg:light-dark(#f4f3f1,#121315);--ink:light-dark(#1c1c1e,#f1f1ef);--mut:light-dark(#6d6d70,#a7a7aa);
-  --card:light-dark(#fff,#1d1f22);--line:light-dark(#e6e3df,#2d3034);--red:light-dark(#c8262c,#ff7a68);
-  --hover:light-dark(#faf6f3,#26282c);--lime:#9dcb3a;
-  --grad:linear-gradient(125deg,#c4232b 0%,#e2522b 55%,#f0902c 100%);
-  --grad-on:linear-gradient(125deg,#26272a 0%,#3d2a2b 58%,#8a2c27 100%);
-  --f:"Montserrat","Noto Sans Sinhala",system-ui,sans-serif}
+/* One unit (--u) = 1vw on a 16:9 screen; it shrinks on shorter screens so the card always fits. */
+:root{color-scheme:light dark;--u:min(1vw,1.7778dvh);--p:5;--h:6.2;--hs:3.4;--c:4.6;--l:2.4;--n:6.2;
+  --card:light-dark(#fff,#1d1f22);--ink:light-dark(#1c1c1e,#f3f3f1);--mut:light-dark(#66666a,#a9a9ae);
+  --line:light-dark(#ece8e4,#2e3035);--red:light-dark(#c8262c,#ff7a68);--hover:light-dark(#fbf6f2,#26282c);--lime:#9dcb3a;
+  --grad:linear-gradient(125deg,#c4232b 0%,#e2522b 55%,#f0902c 100%);--f:"Montserrat",system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
-html{background:var(--bg)}
-body{margin:0;min-height:100dvh;display:grid;align-content:center;padding:clamp(18px,3.4vh,56px) clamp(16px,3vw,64px);background:var(--bg);color:var(--ink);font:500 16px/1.5 var(--f)}
-h1,h2,p{margin:0}
-.wrap{width:min(1560px,100%);margin-inline:auto}
-h1{font:800 clamp(26px,3.2vw,64px)/1.3 var(--f);text-align:center;letter-spacing:-.01em;text-wrap:balance}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,500px),1fr));gap:clamp(16px,2.2vw,44px);margin-top:clamp(20px,3.6vh,52px)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:28px;overflow:hidden;box-shadow:0 22px 48px -26px rgb(0 0 0/.35)}
-.head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:clamp(20px,2.3vw,44px);color:#fff;background:var(--grad)}
-.on .head{background:var(--grad-on)}
-.head h2{font:800 clamp(24px,2.7vw,54px)/1.2 var(--f);letter-spacing:-.01em}
-.head h2 em{font-style:normal;color:var(--lime);white-space:nowrap}
-.hide{flex:none;width:48px;height:48px;border:0;border-radius:50%;background:rgb(255 255 255/.18);color:#fff;display:grid;place-items:center;cursor:pointer;transition:background .2s}
-.hide:hover{background:rgb(255 255 255/.34)}
-.hide:focus-visible,.restore button:focus-visible{outline:4px solid var(--lime);outline-offset:3px}
-.hide svg{width:24px;height:24px}
-.cards.one{grid-template-columns:minmax(0,min(100%,920px));justify-content:center}
-.none{grid-column:1/-1;text-align:center;color:var(--mut);font-weight:600;font-size:clamp(16px,1.5vw,26px);padding:clamp(24px,6vh,64px) 0}
-.restore{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:clamp(16px,2.6vh,32px)}
-.restore:empty{display:none}
-.restore button{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border:2px solid var(--line);border-radius:99px;background:var(--card);color:var(--ink);font:700 clamp(15px,1.3vw,22px) var(--f);cursor:pointer;transition:border-color .2s}
-.restore button:hover{border-color:var(--red)}
-.restore svg{width:22px;height:22px;flex:none}
-.rows{padding:clamp(6px,.6vw,12px)}
-.row{display:flex;align-items:center;gap:clamp(12px,1.4vw,26px);padding:clamp(12px,1.5vh,20px) clamp(10px,1.2vw,22px);border-radius:20px;color:inherit;text-decoration:none;transition:background .2s}
-.row+.row{border-top:1px solid var(--line);border-radius:0}
+body{margin:0;min-height:100dvh;padding:calc(var(--u)*1.2);background:radial-gradient(120% 90% at 50% 0,#4a211d 0,#17181a 62%) #17181a;color:var(--ink);font:600 calc(var(--u)*1.6)/1.3 var(--f)}
+h1,h2{margin:0}
+.card{min-height:calc(100dvh - var(--u)*2.4);display:flex;flex-direction:column;background:var(--card);border-radius:calc(var(--u)*2.4);overflow:hidden;
+  box-shadow:0 0 0 calc(var(--u)*.3) #f0902c,0 0 calc(var(--u)*6) calc(var(--u)*.6) rgb(240 110 40/.45)}
+.top{padding:calc(var(--u)*2.6) calc(var(--u)*var(--p));background:radial-gradient(circle at 94% 0,rgb(255 255 255/.22),transparent 38%),var(--grad);color:#fff}
+.top a{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 calc(var(--u)*1.4);color:inherit;text-decoration:none}
+.top b{font-size:calc(var(--u)*var(--h));font-weight:800;line-height:1.1;letter-spacing:-.02em}
+.top small{font-size:calc(var(--u)*var(--hs));font-weight:700;opacity:.92}
+.cls{padding:calc(var(--u)*2.2) calc(var(--u)*var(--p));border-left:calc(var(--u)*1.2) solid var(--lime);background:linear-gradient(110deg,#26272a,#3d2a2b 60%,#7a2a27);color:#fff;font:800 calc(var(--u)*var(--c))/1.15 var(--f);letter-spacing:-.01em}
+.rows{flex:1;display:flex;flex-direction:column}
+.row{flex:1;display:flex;align-items:center;gap:calc(var(--u)*3);padding:calc(var(--u)*1.4) calc(var(--u)*var(--p));color:inherit;text-decoration:none;transition:background .2s}
+.row+.row{border-top:calc(var(--u)*.14) solid var(--line)}
 .row:hover{background:var(--hover)}
-.row:focus-visible{outline:4px solid var(--lime);outline-offset:-4px;border-radius:16px}
-.ic{flex:none;width:clamp(46px,4.2vw,84px);aspect-ratio:1;border-radius:20px;background:var(--grad);color:#fff;display:grid;place-items:center}
-.on .ic{background:var(--grad-on)}
+.row:focus-visible,.fs:focus-visible,.top a:focus-visible{outline:4px solid var(--lime);outline-offset:-4px}
+.ic{flex:none;width:calc(var(--u)*7.4);aspect-ratio:1;border-radius:calc(var(--u)*1.8);background:var(--grad);color:#fff;display:grid;place-items:center}
 .ic svg{width:54%;height:54%}
-.lbl{display:block;font-size:clamp(14px,1.25vw,24px);color:var(--mut);font-weight:600}
-.val{display:block;font:800 clamp(21px,2.15vw,42px)/1.25 var(--f);letter-spacing:-.005em;white-space:nowrap}
-.val small{font:600 .56em var(--f);color:var(--mut);margin-inline-start:.4em;white-space:normal}
-.hot .val{font-size:clamp(25px,3.3vw,66px);color:var(--red)}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.lbl{flex:1;font-size:calc(var(--u)*var(--l));font-weight:700;color:var(--mut);line-height:1.2}
+.num{flex:none;font:800 calc(var(--u)*var(--n))/1 var(--f);color:var(--red);white-space:nowrap;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.fs{position:fixed;top:calc(var(--u)*2.4);right:calc(var(--u)*2.6);width:max(44px,calc(var(--u)*2.6));aspect-ratio:1;border:0;border-radius:50%;background:rgb(0 0 0/.28);color:#fff;display:grid;place-items:center;cursor:pointer;opacity:.7;transition:opacity .2s,background .2s;z-index:5}
+.fs:hover,.fs:focus-visible{opacity:1;background:rgb(0 0 0/.5)}
+.fs svg{width:55%;height:55%}
+@media (max-aspect-ratio:1/1){
+  :root{--u:2.4vw;--p:3;--h:4;--hs:2.8;--c:3.6;--l:2.6;--n:4}
+  .top{padding-top:calc(var(--u)*7.2)}
+  .ic{display:none}
+  .row{flex-direction:column;align-items:flex-start;justify-content:center;gap:calc(var(--u)*.5)}
+  .lbl{flex:none}
+}
 </style>
 </head>
 <body>
-<main class="wrap">
-  <h1>පන්තිවලට සම්බන්ධ වීමට සහ Resources ලබා ගැනීමට</h1>
-  <section class="cards" id="cards" aria-label="Class contact details"></section>
-  <nav class="restore" id="restore" aria-label="Hidden cards"></nav>
+<main class="card">
+  <header class="top">
+    <h1><a href="https://srphysics.lk" target="_blank" rel="noopener"><b>srphysics.lk</b><small>(student portal)</small></a></h1>
+  </header>
+  <h2 class="cls">2029 Theory Sinhala Medium</h2>
+  <div class="rows">
+    <a class="row" href="tel:0773090429">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span>
+      <span class="lbl">Website managing</span><span class="num">077 30 90 429</span>
+    </a>
+    <a class="row" href="tel:0773090910">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span>
+      <span class="lbl">Hotline</span><span class="num">077 30 90 910</span>
+    </a>
+    <a class="row" href="tel:0773090442">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7a2 2 0 0 1 2-2h11v3"/><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M21 12h-4a2 2 0 0 0 0 4h4"/></svg></span>
+      <span class="lbl">Cashier</span><span class="num">077 30 90 442</span>
+    </a>
+  </div>
 </main>
+<button class="fs" id="fs" aria-label="Full screen" title="Full screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
 <script>
-const I = {
-  globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.7 3.9 5.7 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.7-3.9-9S9.4 5.7 12 3z"/>',
-  phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
-  wallet:'<path d="M4 7a2 2 0 0 1 2-2h11v3"/><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M21 12h-4a2 2 0 0 0 0 4h4"/>',
-  monitor:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>'
-};
-const ROWS = [
-  {label:'Website', val:'srphysics.lk', note:'(student portal)', href:'https://srphysics.lk', icon:'globe'},
-  {label:'Hotline', val:'077 30 90 910', href:'tel:0773090910', icon:'phone', cls:'hot'},
-  {label:'Cashier', val:'077 30 90 442', href:'tel:0773090442', icon:'wallet'},
-  {label:'Website managing', val:'077 30 90 429', href:'tel:0773090429', icon:'monitor'}
-];
-const CARDS = [
-  {name:'2029 Theory Sinhala Medium'},
-  {name:'2029 Theory Sinhala Medium', tag:'[Online]', on:true}
-];
-const cardHTML = (c, i) =>
-  '<article class="card' + (c.on ? ' on' : '') + '">' +
-    '<div class="head"><h2>' + c.name + (c.tag ? ' <em>' + c.tag + '</em>' : '') + '</h2>' +
-      '<button class="hide" data-hide="' + i + '" aria-label="Hide ' + full(c) + '" title="Hide this card">' + EYE_OFF + '</button></div>' +
-    '<div class="rows">' + ROWS.map(r =>
-      '<a class="row ' + (r.cls || '') + '" href="' + r.href + '">' +
-        '<span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + I[r.icon] + '</svg></span>' +
-        '<span><span class="lbl">' + r.label + '</span><span class="val">' + r.val + (r.note ? '<small>' + r.note + '</small>' : '') + '</span></span>' +
-      '</a>').join('') + '</div>' +
-  '</article>';
-
-const SV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
-const EYE = SV + '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
-const EYE_OFF = SV + '<path d="M3 3l18 18M10.6 5.1A9.7 9.7 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4M6.5 6.6A17 17 0 0 0 2 12s3.6 7 10 7a9.7 9.7 0 0 0 4-.9"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>';
-const full = c => c.name + (c.tag ? ' ' + c.tag : '');
-const cardsEl = document.getElementById('cards');
-const restoreEl = document.getElementById('restore');
-const hidden = new Set();
-
-function render() {
-  const vis = CARDS.map((c, i) => i).filter(i => !hidden.has(i));
-  cardsEl.className = 'cards' + (vis.length === 1 ? ' one' : '');
-  cardsEl.innerHTML = vis.length ? vis.map(i => cardHTML(CARDS[i], i)).join('') : '<p class="none">All cards are hidden</p>';
-  restoreEl.innerHTML = [...hidden].sort((a, b) => a - b).map(i => '<button data-show="' + i + '">' + EYE + 'Show ' + full(CARDS[i]) + '</button>').join('');
-}
-document.addEventListener('click', e => {
-  const h = e.target.closest('[data-hide]'), s = e.target.closest('[data-show]');
-  if (h) { hidden.add(+h.dataset.hide); render(); const b = restoreEl.querySelector('[data-show="' + h.dataset.hide + '"]'); if (b) b.focus(); }
-  else if (s) { hidden.delete(+s.dataset.show); render(); const b = cardsEl.querySelector('[data-hide="' + s.dataset.show + '"]'); if (b) b.focus(); }
+document.getElementById('fs').addEventListener('click', () => {
+  try {
+    const p = document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+    if (p && p.catch) p.catch(() => {});
+  } catch (e) {}
 });
-render();
 </script>
 </body>
 </html>
