@@ -54,19 +54,29 @@ button{font:inherit;cursor:pointer}
 
 /* Highlighted oversized srphysics.lk brand pill (shown on slides 2–13) */
 .sr-badge{
-  display:inline-flex;align-items:center;gap:14px;
-  padding:11px 30px 11px 11px;border-radius:99px;
+  display:inline-flex;align-items:center;gap:16px;
+  padding:13px 38px 13px 14px;border-radius:99px;
   background:var(--grad);color:#fff;text-decoration:none;
-  font:900 32px/1 Montserrat,sans-serif;letter-spacing:-.01em;
-  box-shadow:0 14px 36px -8px rgba(196,35,43,.8), 0 0 0 3px rgba(255,255,255,.42) inset;
+  font:900 44px/1 Montserrat,sans-serif;letter-spacing:-.02em;
+  box-shadow:0 18px 44px -8px rgba(196,35,43,.9), 0 0 0 4px rgba(255,255,255,.55) inset;
   white-space:nowrap;flex:none;
   transition:transform .2s,box-shadow .2s;
 }
-.sr-badge:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 18px 42px -6px rgba(196,35,43,.95)}
+.sr-badge:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 22px 52px -6px rgba(196,35,43,1)}
 .sr-badge .sr-ico{
-  width:48px;height:48px;border-radius:50%;
-  background:rgba(255,255,255,.26);display:grid;place-items:center;color:#fff;
+  width:60px;height:60px;border-radius:50%;
+  background:rgba(255,255,255,.28);display:grid;place-items:center;color:#fff;
 }
+.sr-badge .sr-ico svg{width:34px;height:34px}
+.sr-badge.hero-sr{
+  margin-top:4px;align-self:flex-start;
+  font-size:48px;padding:15px 44px 15px 16px;
+}
+.sr-badge.compact-sr{
+  font-size:38px;padding:11px 30px 11px 12px;gap:12px;
+}
+.sr-badge.compact-sr .sr-ico{width:50px;height:50px}
+.sr-badge.compact-sr .sr-ico svg{width:28px;height:28px}
 
 .js .slide:not(.on) .anim{opacity:0}
 .slide.on .anim{animation:up .55s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*80ms)}
@@ -293,7 +303,79 @@ button{font:inherit;cursor:pointer}
 }
 .res-dots button.active{width:38px;background:var(--grad)}
 
-/* ===== SLIDES 8-10: DEDICATED CITY CLASS SLIDES (BG VIDEO + LARGE PHOTO) ===== */
+
+/* ===== SLIDES 2-6: UNIFIED 2021-2025 PHOTO RESULTS SLIDES ===== */
+.s-yr{
+  background:
+    radial-gradient(circle at 86% 12%, rgba(226,82,43,.14) 0%, transparent 42%),
+    radial-gradient(circle at 10% 88%, rgba(245,183,38,.12) 0%, transparent 42%),
+    var(--bg);
+}
+.yr-stage{
+  grid-template-rows:auto 1fr auto;
+  padding:32px 54px 28px;
+  gap:20px;
+  align-items:stretch;
+}
+.yr-hdr{
+  display:flex;align-items:center;justify-content:space-between;gap:24px;
+  padding-bottom:16px;border-bottom:3px solid var(--line);
+}
+.yr-hdr-l{display:flex;align-items:center;gap:22px;min-width:0}
+.yr-pill{
+  flex:none;
+  padding:14px 30px;border-radius:18px;
+  background:var(--grad);color:#fff;
+  font:900 50px/1 Montserrat,sans-serif;letter-spacing:-.02em;
+  box-shadow:0 12px 28px -10px rgba(196,35,43,.75);
+}
+.yr-titles h2{
+  font:900 54px/1 Montserrat,sans-serif;letter-spacing:-.025em;color:var(--ink);
+}
+.yr-titles p{
+  font:700 22px/1.2 var(--f);color:var(--mut);margin-top:6px;
+}
+.yr-panels{
+  display:grid;
+  grid-template-columns:repeat(2, minmax(0, 1fr));
+  gap:26px;
+  min-height:0;
+  align-items:stretch;
+}
+.yr-card{
+  background:#ffffff;
+  border:2px solid rgba(0,0,0,.08);
+  border-radius:26px;
+  padding:16px 18px;
+  display:flex;align-items:center;justify-content:center;
+  min-height:0;overflow:hidden;
+  box-shadow:0 20px 46px -22px rgba(0,0,0,.42);
+}
+.yr-card img{
+  width:100%;height:100%;
+  object-fit:contain;
+  display:block;
+  border-radius:12px;
+}
+.yr-foot{
+  display:flex;align-items:center;justify-content:space-between;gap:20px;
+  padding-top:10px;border-top:2px solid var(--line);
+  font:700 18px/1 Montserrat,sans-serif;color:var(--mut);
+}
+.yr-nav{display:flex;gap:10px;align-items:center}
+.yr-nav button{
+  padding:9px 22px;border-radius:99px;border:2px solid var(--line);
+  background:var(--card);color:var(--ink);
+  font:800 19px/1 Montserrat,sans-serif;
+  transition:all .2s;
+}
+.yr-nav button:hover{border-color:var(--red);color:var(--red)}
+.yr-nav button.active{
+  background:var(--grad);border-color:transparent;color:#fff;
+  box-shadow:0 8px 20px -6px rgba(196,35,43,.7);
+}
+
+/* ===== SLIDES 7-9: DEDICATED CITY CLASS SLIDES (BG VIDEO + LARGE PHOTO) ===== */
 .s-city{background:#0d0e11;color:#fff}
 .city-stage{position:relative;display:block;background:#0d0e11}
 .bg-video{
@@ -327,12 +409,29 @@ button{font:inherit;cursor:pointer}
   text-transform:uppercase;
 }
 .city-inst{
-  font:800 38px/1 Montserrat,sans-serif;
+  font:800 44px/1 Montserrat,sans-serif;
   color:#ffb85c;
   text-shadow:0 4px 18px rgba(0,0,0,.55);
 }
+.city-inst.siyathmin-big{
+  font:900 92px/.92 Montserrat,sans-serif;
+  letter-spacing:-.025em;
+  background:linear-gradient(95deg,#fff3a8 0%,#ffc436 52%,#ff7b29 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 8px 22px rgba(0,0,0,.7));
+  text-transform:uppercase;
+}
 .city-si{
-  font:700 26px/1.15 var(--f);color:rgba(255,255,255,.86);
+  font:700 28px/1.15 var(--f);color:rgba(255,255,255,.88);
+}
+.city-si.siyathmin-si-big{
+  font:800 44px/1.15 var(--f);
+  color:#ffe28a;
+  text-shadow:0 4px 16px rgba(0,0,0,.6);
+}
+.city-pill-float.siyathmin-pill{
+  font-size:36px;padding:16px 34px;
+  border-color:rgba(255,212,92,.75);
 }
 .city-frame-wrap{
   display:grid;place-items:center;min-height:0;
@@ -362,12 +461,19 @@ button{font:inherit;cursor:pointer}
 /* ===== SLIDES 11-12: TIMETABLES (SIYATHMIN & ONLINE SINHALA MEDIUM) ===== */
 .s-split{background:var(--bg)}
 .split{grid-template-rows:auto 1fr;padding:48px 72px 54px;gap:28px;align-items:stretch}
-.top-hdr{display:flex;align-items:center;justify-content:space-between;gap:28px;padding-bottom:24px;border-bottom:2px solid var(--line)}
-.top-hdr-l{display:flex;align-items:center;gap:24px;min-width:0;flex-wrap:wrap}
+.top-hdr{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-bottom:22px;border-bottom:2px solid var(--line)}
+.top-hdr-l{display:flex;align-items:center;gap:20px;min-width:0;flex-wrap:nowrap}
 .top-hdr-l .tag{font-size:20px;padding:10px 18px}
-.top-hdr-titles{display:flex;align-items:baseline;gap:22px;flex-wrap:wrap}
+.top-hdr-titles{display:flex;align-items:baseline;gap:18px;flex-wrap:nowrap;white-space:nowrap}
 .top-hdr h2{font:800 68px/1 var(--m);letter-spacing:-.02em;color:var(--ink)}
+.top-hdr h2.siyathmin-h2{
+  font:900 108px/.92 Montserrat,sans-serif;
+  letter-spacing:-.03em;
+  background:var(--grad);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
 .top-hdr .si{font:700 32px/1.15 var(--f);color:var(--mut)}
+.top-hdr .si.siyathmin-si-hdr{font:800 44px/1.1 var(--f);color:var(--ink)}
 .top-hdr-r{display:flex;align-items:center;gap:16px;flex:none}
 .loc-chip{display:inline-flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);padding:10px 20px;border-radius:99px;font-size:20px;color:var(--ink)}
 .loc-chip svg{width:26px;height:26px;stroke:var(--red);flex:none}
@@ -393,9 +499,9 @@ button{font:inherit;cursor:pointer}
   display:inline-flex;align-items:center;gap:14px;
   padding:12px 28px;border-radius:99px;
   background:rgba(226,82,43,.14);border:2.5px solid var(--red);
-  color:var(--ink);font:700 24px/1 Montserrat,sans-serif;text-decoration:none;
+  color:var(--ink);font:700 28px/1 Montserrat,sans-serif;text-decoration:none;
 }
-.conducted-by b{font:900 32px/1 Montserrat,sans-serif;color:var(--red)}
+.conducted-by b{font:900 46px/1 Montserrat,sans-serif;color:var(--red)}
 .row{display:flex;gap:32px;margin-top:26px;align-items:center}
 .date{flex:none;width:166px;padding:18px 0 20px;border-radius:20px;background:var(--grad);color:#fff;text-align:center;line-height:1;box-shadow:0 12px 26px -10px rgb(196 35 43/.6)}
 .date small{display:block;font-size:25px;font-weight:700}
@@ -440,13 +546,13 @@ button{font:inherit;cursor:pointer}
 /* ===== SLIDE 14: SRPHYSICS.LK SPOTLIGHT (SAME STYLE AS CONTACT) ===== */
 .s-sr{background:var(--grad)}
 .sr-hero-url{
-  font:900 132px/1 Montserrat,sans-serif;letter-spacing:-.03em;color:#fff;
+  font:900 212px/1 Montserrat,sans-serif;letter-spacing:-.035em;color:#fff;
   text-decoration:none;text-shadow:0 14px 40px rgba(0,0,0,.28);
 }
 .sr-cta-btn{
-  display:inline-flex;align-items:center;gap:14px;min-height:78px;padding:0 46px;
+  display:inline-flex;align-items:center;gap:14px;min-height:98px;padding:0 60px;
   background:#fff;color:#c4232b;border-radius:99px;
-  font:900 34px/1 Montserrat,sans-serif;text-decoration:none;
+  font:900 46px/1 Montserrat,sans-serif;text-decoration:none;
   box-shadow:0 16px 38px rgba(0,0,0,.24);
   transition:transform .2s;
 }
@@ -459,7 +565,7 @@ button{font:inherit;cursor:pointer}
 .end img{width:270px;height:270px;border-radius:50%;object-fit:cover;background:linear-gradient(#f6e3d6,#ecc9b0);border:7px solid #fff;box-shadow:0 20px 50px -14px rgb(0 0 0/.4)}
 .end .lead{font:700 40px/1.3 var(--f)}
 .end .ph{font:900 136px/1 Montserrat,sans-serif;letter-spacing:-.02em;text-decoration:none}
-.end .web{display:inline-flex;align-items:center;min-height:84px;padding:0 52px;background:#fff;color:#c4232b;border-radius:99px;font:900 46px/1 Montserrat,sans-serif;text-decoration:none;box-shadow:0 14px 36px rgba(0,0,0,.22)}
+.end .web{display:inline-flex;align-items:center;min-height:112px;padding:0 74px;background:#fff;color:#c4232b;border-radius:99px;font:900 72px/1 Montserrat,sans-serif;letter-spacing:-.02em;text-decoration:none;box-shadow:0 18px 46px rgba(0,0,0,.28)}
 .end .nm{margin-top:8px;font-size:23px;opacity:.92}
 .end .nm b{display:block;font:800 34px/1.3 Montserrat,sans-serif}
 
@@ -495,9 +601,13 @@ button{font:inherit;cursor:pointer}
         <span class="cred">ECSL</span>
       </div>
       <p class="eng-si anim" style="--i:5">විද්&zwj;යුත් හා ඉලෙක්ට්&zwj;රොනික ඉංජිනේරුවෙකුගෙන්<br>A-Level Physics නිවැරදිවම ඉගෙනගන්න</p>
-      <div class="eng-cta-row anim" style="--i:6">
-        <button class="eng-next" type="button" data-go="results-top10">
-          See Our Results
+      <a class="sr-badge hero-sr anim" style="--i:6" href="https://srphysics.lk" target="_blank" rel="noopener" aria-label="Visit srphysics.lk">
+        <span class="sr-ico"><svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.7 3.9 5.7 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.7-3.9-9S9.4 5.7 12 3z"/></svg></span>
+        <span>srphysics.lk</span>
+      </a>
+      <div class="eng-cta-row anim" style="--i:7">
+        <button class="eng-next" type="button" data-go="results-2021">
+          See 2021–2025 Results
           <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </button>
         <span class="eng-hint">Swipe or press →</span>
@@ -519,11 +629,8 @@ button{font:inherit;cursor:pointer}
   </div>
 </section>
 
-<!-- SLIDE 2: TOP 10 DISTRICT RANKERS SPOTLIGHT -->
-<div id="top10Slide" style="display:contents"></div>
-
-<!-- SLIDES 3-7: REMAINING RESULTS (#12 - #215, ASCENDING ORDER) -->
-<div id="resultsSlides" style="display:contents"></div>
+<!-- SLIDES 2-6: 2021, 2022, 2023, 2024, 2025 PHOTO RESULTS (UNIFIED FORMAT) -->
+<div id="yearResultsSlides" style="display:contents"></div>
 
 <!-- SLIDE 8: KURUNEGALA — SIYATHMIN -->
 <section class="slide s-city" id="kurunegala" data-name="kurunegala" aria-label="Kurunegala — Siyathmin">
@@ -536,9 +643,9 @@ button{font:inherit;cursor:pointer}
           <div class="city-kicker"><span class="tag red">2029 THEORY</span><span class="tag">PHYSICAL CLASS</span></div>
           <div class="city-title-row">
             <h2 class="city-name">Kurunegala</h2>
-            <span class="city-inst">Siyathmin</span>
+            <span class="city-inst siyathmin-big">Siyathmin</span>
           </div>
-          <p class="city-si">සියත්මින් · කුරුණෑගල</p>
+          <p class="city-si siyathmin-si-big">සියත්මින් · කුරුණෑගල</p>
         </div>
         <a class="sr-badge anim" style="--i:0" href="https://srphysics.lk" target="_blank" rel="noopener" aria-label="Visit srphysics.lk">
   <span class="sr-ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.7 3.9 5.7 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.7-3.9-9S9.4 5.7 12 3z"/></svg></span>
@@ -548,7 +655,7 @@ button{font:inherit;cursor:pointer}
       <div class="city-frame-wrap anim" style="--i:2">
         <div class="city-frame">
           <img src="assets/kurunegala.jpg" alt="Kurunegala Siyathmin A-Level Physics Class">
-          <div class="city-pill-float"><span class="dot"></span>Kurunegala · Siyathmin</div>
+          <div class="city-pill-float siyathmin-pill"><span class="dot"></span>Kurunegala · SIYATHMIN</div>
         </div>
       </div>
     </div>
@@ -621,7 +728,7 @@ button{font:inherit;cursor:pointer}
     <header class="top-hdr anim" style="--i:0">
       <div class="top-hdr-l">
         <span class="tag">2029 THEORY</span>
-        <div class="top-hdr-titles"><h2>Siyathmin</h2><p class="si">සියත්මින් · කුරුණෑගල</p></div>
+        <div class="top-hdr-titles"><h2 class="siyathmin-h2">Siyathmin</h2><p class="si siyathmin-si-hdr">සියත්මින් · කුරුණෑගල</p></div>
       </div>
       <div class="top-hdr-r">
         <div class="loc-chip">
@@ -631,7 +738,7 @@ button{font:inherit;cursor:pointer}
         <a class="loc-link" href="https://www.google.com/maps/search/?api=1&amp;query=Siyathmin%20Kurunegala" target="_blank" rel="noopener">Google Maps
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg>
         </a>
-        <a class="sr-badge anim" style="--i:0" href="https://srphysics.lk" target="_blank" rel="noopener" aria-label="Visit srphysics.lk">
+        <a class="sr-badge compact-sr anim" style="--i:0" href="https://srphysics.lk" target="_blank" rel="noopener" aria-label="Visit srphysics.lk">
   <span class="sr-ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.7 3.9 5.7 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.7-3.9-9S9.4 5.7 12 3z"/></svg></span>
   <span>srphysics.lk</span>
 </a>
@@ -724,6 +831,10 @@ button{font:inherit;cursor:pointer}
           <img src="assets/teacher-avatar.webp" alt="">
           <div><b>Shamil Rathnayake</b><span>A-Level Physics · 2029 Theory</span></div>
         </div>
+        <a class="sr-badge anim" style="--i:0" href="https://srphysics.lk" target="_blank" rel="noopener" aria-label="Visit srphysics.lk">
+          <span class="sr-ico"><svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.7 3.9 5.7 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.7-3.9-9S9.4 5.7 12 3z"/></svg></span>
+          <span>srphysics.lk</span>
+        </a>
       </div>
       <h2 class="anim" style="--i:1">Guru Tharu</h2>
       <p class="anim" style="--i:2">2029 Theory · Online පන්ති කාලසටහන</p>
@@ -785,7 +896,7 @@ button{font:inherit;cursor:pointer}
 </main>
 
 <div class="prog" id="prog"></div>
-<div class="slide-count" id="slideCount">1 / 15</div>
+<div class="slide-count" id="slideCount">1 / 14</div>
 <button class="nav-btn prev" id="prevBtn" aria-label="Previous slide" title="Previous slide">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
 </button>
@@ -800,84 +911,46 @@ button{font:inherit;cursor:pointer}
 {
 document.documentElement.classList.add('js');
 
-const TOP10_RESULTS = [[1, "Lahiruni Edirisinghe"], [2, "Induwara Bandara"], [3, "Nirali Heshala"], [3, "Pasindu Hasaranga"], [3, "Ranidu Rashmina"], [4, "Linali Athukorala"], [6, "Savindu Rajapaksha"], [7, "Osal Gunasekara"], [7, "Sachithra Hindagolla"], [8, "Hasith Nettikumara"], [10, "Dewmini Amarasinghe"]];
-const REST_PAGES = [[[12, "Thinuka Weliketiya"], [12, "Zainab Shafi"], [13, "Bathila Savindu"], [13, "Carizza Emilianu"], [13, "Chandeepa Silva"], [14, "Chamod Jayalath"], [14, "Kavija Karunaratne"], [15, "Nimna Semasinghe"], [16, "Nawanga Dissanayake"], [17, "Supun Gamlath"], [18, "Sathira Thilinaka"], [19, "Bimsara Ranasinghe"], [20, "Enuri Himanthika"], [21, "Kavindya Widusarani"], [21, "Theyana Pathiraja"], [22, "Hansani Abeyrathne"], [22, "Nimwara Wickramasinghe"], [23, "Kavindu Jayalath"], [26, "Amadi Numaya"], [26, "Dulitha Tharuka"], [26, "Thathsarani Herath"], [27, "Nipun Rajarathne"], [27, "Sasmitha Rathnaweera"], [28, "Chathum Himsara"], [28, "Vinuth Thejaka"], [30, "Serendie Bandara"], [31, "Kalana Bandara"], [31, "Vihanga Heshan"], [32, "Sethmi Hewage"], [33, "Vinuja Ekanayake"], [34, "Sulakma Jayamaha"]], [[34, "Tharusha Amarathunga"], [35, "Chamodi Weerasuriya"], [35, "Hasindu Rajapaksha"], [36, "Dinuka Ilankoon"], [36, "Hiranya Dharmasiri"], [36, "Kavindu Sampath"], [37, "Jinindu Sisikelum"], [37, "Suneera Sunath"], [39, "Akshi Jayakody"], [39, "D. P. Wimalasuriya"], [40, "Basuru Mihiranga"], [41, "Chayanee Yavindya"], [41, "Shenara Anne"], [42, "Gavishka Rathnayake"], [44, "Harshana Thilakarathne"], [45, "Nethmi Niwarthana"], [46, "Dilini Jayalath"], [46, "Hirusha Nethmina"], [49, "Ishan Balasooriya"], [50, "Vimansani Nimsara"], [53, "Dineth Randula"], [53, "Nipun Deshan"], [55, "Thamodh Matheesha"], [56, "Pathum Sadunika"], [57, "Dilshan Rasak"], [58, "S. P. Atapattu"], [60, "Pasan Silva"], [62, "BDR Wickramarathne"], [63, "Hansika Dissanayake"], [64, "Nimeth Rajapakshe"], [65, "Nipuna Pathiraja"]], [[66, "Mandakini Bandara"], [67, "Kushami Vinhara"], [67, "Malith Rajapaksha"], [68, "Dunya Wijayakumara"], [69, "Chathurya Bandara"], [71, "Daham Poornajith"], [71, "N. A. D. A. Nanediri"], [71, "Yashashma Rathnamala"], [72, "Imesh Anuradha"], [73, "Sandamini Kawmadi"], [74, "Sachin Saumya"], [77, "Arunodya Sandeepani"], [78, "Kaveen Balasooriya"], [79, "Ravinath Deegayu"], [79, "Senadi Damsini"], [80, "R. L. D. T. Kulawansha"], [82, "Dewmi Amasha"], [82, "Dinuki Weeragoda"], [83, "Pevinnaya Anonda"], [85, "Chamodhi Weerasooriya"], [85, "Lahiru Eranda"], [88, "Malan Ekanayake"], [91, "Zainab Fawaz"], [93, "Diluni Mallawa"], [93, "Rayni Thashmila"], [99, "Thiran Perera"], [100, "Yashodha Chandrakanthi"], [102, "Thisun Jayantha"], [103, "Praveen Savintha"], [103, "Tharushi Nawanjana"], [105, "Nishan Muthunayake"]], [[106, "Nimesha Udyangani"], [107, "Chanul Adhikari"], [108, "Gayan Prabodha"], [110, "Hiruna Damsith"], [110, "Malithi Hansi"], [111, "Wayani Vinodya"], [116, "Sayuni Thudugala"], [117, "Ivodya Thathsarani"], [119, "Nethmarika Diwyangani"], [120, "Shamika Rodrigo"], [122, "Chamuditha Nirman"], [122, "Sadun Ekanayake"], [125, "Sanuga Nethmina"], [125, "Thamarasi Pramodya"], [127, "Lithasha Abhayarathne"], [128, "Sasahya Nividuni"], [129, "Shashitha Abeywickrama"], [130, "Malindu Sachinthana"], [130, "Thulani Danawalawithana"], [132, "Maleesha Kavindi"], [133, "Dunithi Navoda"], [133, "Isira Ekanayake"], [133, "Thisath Gallage"], [135, "Tyagya Thennakoon"], [136, "Navoda"], [138, "Dulmini Jayasooriya"], [139, "Yohara Perera"], [140, "Vinuka Muhandiram"], [144, "Samadhi Abeyrathne"], [145, "Nethmi Shehara"]], [[147, "Shenara Anne Senani"], [152, "Chamika Nirmal"], [152, "Sheal Pieris"], [157, "Ashwini Samadhi"], [157, "Lahiruni Chamodya"], [158, "Samadhi Edirisinghe"], [162, "Serendie Bandara"], [163, "Parami Dhananjana"], [163, "Yashasma Rathnamala"], [164, "Thanushika Neelmali"], [168, "Nilakshi Madhubashini"], [174, "Dilini Kawshalya"], [174, "Dulmini Wijesinghe"], [174, "Lakindu Dulsara"], [174, "Malshi Herath"], [174, "Sandaruvi Manithya"], [174, "Shalika Thilakarathne"], [176, "Chamil Thilakarathne"], [177, "Vibath Ramuditha"], [181, "Ahamadh Saadhiq"], [181, "Disula Windinu"], [183, "D. M. P. B. Dhanasekara"], [183, "Udula Bandara"], [185, "Dewmi Amasha"], [193, "Samadhi Edirisinghe"], [194, "Harshana Sandaruwan"], [211, "Dewmi Amasha"], [214, "Anjana Nimangi"], [215, "Maheli Lathnara"], [215, "Namuji Nimalsha"]]];
-const TOTAL_RESULTS = 164;
+const RESULT_YEARS = [
+  { year: "2021", subtitle: "A-Level Physics · District Top Achievers", img1: "assets/res_2021_1.jpg", img2: "assets/res_2021_2.jpg" },
+  { year: "2022", subtitle: "A-Level Physics · District Top Achievers", img1: "assets/res_2022_1.jpg", img2: "assets/res_2022_2.jpg" },
+  { year: "2023", subtitle: "A-Level Physics · District Top Achievers", img1: "assets/res_2023_1.jpg", img2: "assets/res_2023_2.jpg" },
+  { year: "2024", subtitle: "A-Level Physics · District Top Achievers", img1: "assets/res_2024_1.jpg", img2: "assets/res_2024_2.jpg" },
+  { year: "2025", subtitle: "A-Level Physics · District Top Achievers & AAA Results", img1: "assets/res_2025_1.jpg", img2: "assets/res_2025_2.jpg" },
+];
 const SR_BADGE_HTML = `<a class="sr-badge anim" style="--i:0" href="https://srphysics.lk" target="_blank" rel="noopener" aria-label="Visit srphysics.lk">
-  <span class="sr-ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.7 3.9 5.7 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.7-3.9-9S9.4 5.7 12 3z"/></svg></span>
+  <span class="sr-ico"><svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.7 3.9 5.7 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.7-3.9-9S9.4 5.7 12 3z"/></svg></span>
   <span>srphysics.lk</span>
 </a>`;
 
-function pad(n) { return n < 10 ? '0' + n : String(n); }
-function esc(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
-
-/* Render Slide 2: Dedicated HERO Top 10 District Rankers slide */
-const top10Cards = TOP10_RESULTS.map(([rank, name], k) => {
-  const isFirst = rank === 1;
-  const isPodium = rank <= 3;
-  const cls = isFirst ? ' first podium' : (isPodium ? ' podium' : '');
-  const label = isFirst ? 'District Rank 01 · Island Leader' : (isPodium ? 'District Top 3' : 'District Top 10');
-  const delay = k * 45;
-  return `<div class="t10-card${cls} anim" style="animation-delay:${delay}ms">
-    <div class="t10-num">${pad(rank)}</div>
-    <div class="t10-info">
-      <div class="t10-name">${esc(name)}</div>
-      <div class="t10-label">${label}</div>
-    </div>
-  </div>`;
-}).join('');
-
-document.getElementById('top10Slide').outerHTML = `<section class="slide s-top10" id="results-top10" data-name="results-top10" aria-label="District Top 10 Rankers">
-  <div class="stage top10-stage">
-    <header class="top10-hdr anim" style="--i:0">
-      <div class="top10-hdr-l">
-        <span class="tag gold">TOP 10 RANKERS</span>
-        <div>
-          <h2>District Top 10</h2>
-          <p>Shamil Rathnayake · A-Level Physics Best Results</p>
-        </div>
-      </div>
-      ${SR_BADGE_HTML}
-    </header>
-    <div class="top10-grid">${top10Cards}</div>
-    <footer class="top10-foot">
-      <span>11 Top 10 District Rankers (#01 – #10) · Sorted in ascending order</span>
-      <span>Slide 2 · More results next →</span>
-    </footer>
-  </div>
-</section>`;
-
-/* Render Slides 3-7: Remaining results (#12 - #215, ascending order, larger cards) */
-document.getElementById('resultsSlides').outerHTML = REST_PAGES.map((items, pIdx) => {
-  const minR = items[0][0];
-  const maxR = items[items.length - 1][0];
-  const cards = items.map(([rank, name], k) => {
-    const delay = Math.min(k, 16) * 18;
-    return `<div class="rcard anim" style="animation-delay:${delay}ms"><div class="rnum">${pad(rank)}</div><div class="rname" title="${esc(name)}">${esc(name)}</div></div>`;
-  }).join('');
-  const dots = REST_PAGES.map((_, d) =>
-    `<button type="button" data-go="results-${d+1}" class="${d===pIdx?'active':''}" aria-label="Results page ${d+1}"></button>`
+document.getElementById('yearResultsSlides').outerHTML = RESULT_YEARS.map((item) => {
+  const navBtns = RESULT_YEARS.map((y) =>
+    `<button type="button" data-go="results-${y.year}" class="${y.year === item.year ? 'active' : ''}">${y.year}</button>`
   ).join('');
-  return `<section class="slide s-res" id="results-${pIdx+1}" data-name="results-${pIdx+1}" aria-label="Results Page ${pIdx+1}">
-    <div class="stage res-stage">
-      <header class="res-hdr anim" style="--i:0">
-        <div class="res-hdr-l">
-          <span class="tag red">OUR RESULTS</span>
-          <div class="res-hdr-titles">
-            <h2>Ranked Results</h2>
-            <p class="sub">Shamil Rathnayake · A-Level Physics</p>
+  return `<section class="slide s-yr" id="results-${item.year}" data-name="results-${item.year}" aria-label="${item.year} A-Level Physics Results">
+    <div class="stage yr-stage">
+      <header class="yr-hdr anim" style="--i:0">
+        <div class="yr-hdr-l">
+          <div class="yr-pill">${item.year}</div>
+          <div class="yr-titles">
+            <h2>${item.year} Results</h2>
+            <p>Shamil Rathnayake · ${item.subtitle}</p>
           </div>
         </div>
-        <div class="res-hdr-r">
-          <div class="res-range">Ranks <b>#${pad(minR)}</b> – <b>#${pad(maxR)}</b></div>
-          ${SR_BADGE_HTML}
-        </div>
+        ${SR_BADGE_HTML}
       </header>
-      <div class="res-grid">${cards}</div>
-      <footer class="res-foot">
-        <span>Showing ${items.length} of ${TOTAL_RESULTS} ranked results · Sorted in ascending order</span>
-        <div class="res-dots">${dots}</div>
-        <span>Page ${pIdx+1} / ${REST_PAGES.length}</span>
+      <div class="yr-panels">
+        <div class="yr-card anim" style="--i:1">
+          <img src="${item.img1}" alt="${item.year} A-Level Physics Results — Part 1">
+        </div>
+        <div class="yr-card anim" style="--i:2">
+          <img src="${item.img2}" alt="${item.year} A-Level Physics Results — Part 2">
+        </div>
+      </div>
+      <footer class="yr-foot">
+        <span>${item.year} Results · Shamil Rathnayake · srphysics.lk</span>
+        <div class="yr-nav">${navBtns}</div>
+        <span>Use ← → keys to navigate</span>
       </footer>
     </div>
   </section>`;
