@@ -505,6 +505,37 @@ button{font:inherit;cursor:pointer}
 .sum26-frame img{max-width:100%;max-height:100%;width:auto;height:100%;object-fit:contain;border-radius:16px}
 .sum26-foot{display:flex;align-items:center;justify-content:space-between;gap:18px;font:700 18px/1 Montserrat,sans-serif;color:rgba(255,255,255,.78)}
 
+
+/* ===== CITY SLIDE: NUGEGODA — SAILING PEN (TEXT ONLY OVER BG VIDEO) ===== */
+.city-center-hero{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;gap:28px;height:100%;padding:0 48px;
+}
+.city-center-kicker{display:flex;align-items:center;justify-content:center;gap:14px}
+.city-center-name{
+  font:900 144px/.95 Montserrat,sans-serif;letter-spacing:-.035em;color:#fff;
+  text-shadow:0 20px 54px rgba(0,0,0,.65);
+}
+.city-center-inst{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:20px 56px;border-radius:99px;
+  background:var(--grad);color:#fff;
+  font:900 76px/1 Montserrat,sans-serif;letter-spacing:-.02em;
+  box-shadow:0 22px 60px -10px rgba(196,35,43,.85), 0 0 0 4px rgba(255,255,255,.35) inset;
+}
+.city-center-si{
+  font:700 36px/1.3 "Noto Sans Sinhala",Montserrat,sans-serif;
+  color:rgba(255,255,255,.9);text-shadow:0 6px 20px rgba(0,0,0,.55);
+}
+.city-center-sub{
+  display:inline-flex;align-items:center;gap:12px;
+  padding:14px 32px;border-radius:99px;
+  background:rgba(15,16,20,.65);border:1.5px solid rgba(255,255,255,.28);
+  backdrop-filter:blur(8px);
+  font:700 24px/1 Montserrat,sans-serif;color:#fff;letter-spacing:.03em;
+}
+.city-center-sub .dot{width:12px;height:12px;border-radius:50%;background:var(--lime);box-shadow:0 0 12px var(--lime)}
+
 /* ===== SLIDES 18-22: 2029 THEORY ENGLISH MEDIUM TIMETABLES (UNIFORM!) ===== */
 .s-emtt{background:var(--bg)}
 .emtt-stage{grid-template-rows:auto 1fr;padding:42px 68px 46px;gap:28px}
@@ -1373,6 +1404,31 @@ button{font:inherit;cursor:pointer}
   </div>
 </section>
 
+<!-- CITY SLIDE: NUGEGODA — SAILING PEN (TEXT ONLY + BG VIDEO) -->
+<section class="slide s-city" id="nugegoda" data-name="nugegoda" aria-label="Nugegoda — Sailing Pen">
+  <div class="stage city-stage">
+    <video class="bg-video city-vid" src="assets/class-video.mp4" autoplay loop muted playsinline preload="auto"></video>
+    <div class="city-overlay"></div>
+    <div class="city-inner">
+      <header class="city-hdr anim" style="--i:0">
+        <div class="city-hdr-l">
+          <div class="city-kicker"><span class="tag red">2029 THEORY</span><span class="tag">PHYSICAL CLASS</span></div>
+        </div>
+        <a class="sr-badge anim" style="--i:0" href="https://srphysics.lk" target="_blank" rel="noopener" aria-label="Visit srphysics.lk">
+  <span class="sr-ico"><svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.7 3.9 5.7 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.7-3.9-9S9.4 5.7 12 3z"/></svg></span>
+  <span>srphysics.lk</span>
+</a>
+      </header>
+      <div class="city-center-hero anim" style="--i:1">
+        <h2 class="city-center-name">Nugegoda</h2>
+        <div class="city-center-inst">Sailing Pen</div>
+        <p class="city-center-si">සේලින් පෙන් · නුගේගොඩ</p>
+        <div class="city-center-sub"><span class="dot"></span>2029 Theory · English Medium · Every Monday 1.30 PM – 5.30 PM</div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- 2029 ENGLISH MEDIUM TIMETABLE: Online (Live via srphysics.lk) -->
 <section class="slide s-split s-emtt" id="tt-online" data-name="tt-online" aria-label="2029 Theory English Medium — Online (Live via srphysics.lk)">
   <div class="stage split emtt-stage">
@@ -1558,19 +1614,19 @@ button{font:inherit;cursor:pointer}
   </div>
 </section>
 
-<!-- 2029 ENGLISH MEDIUM TIMETABLE: Sailing Pen (Sailing Pen Institute) -->
-<section class="slide s-split s-emtt" id="tt-sailingpen" data-name="tt-sailingpen" aria-label="2029 Theory English Medium — Sailing Pen (Sailing Pen Institute)">
+<!-- 2029 ENGLISH MEDIUM TIMETABLE: Sailing Pen (Nugegoda) -->
+<section class="slide s-split s-emtt" id="tt-sailingpen" data-name="tt-sailingpen" aria-label="2029 Theory English Medium — Sailing Pen (Nugegoda)">
   <div class="stage split emtt-stage">
     <header class="top-hdr anim" style="--i:0">
       <div class="top-hdr-l">
         <span class="tag red">2029 THEORY</span>
         <span class="tag em-tag">ENGLISH MEDIUM</span>
-        <div class="top-hdr-titles"><h2 class="">Sailing Pen</h2><p class="si">Sailing Pen Institute</p></div>
+        <div class="top-hdr-titles"><h2 class="">Sailing Pen</h2><p class="si">Nugegoda</p></div>
       </div>
       <div class="top-hdr-r">
         <div class="loc-chip">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-          <b>Sailing Pen Institute</b><span>Sailing Pen</span>
+          <b>Nugegoda</b><span>Sailing Pen</span>
         </div>
         <a class="sr-badge anim" style="--i:0" href="https://srphysics.lk" target="_blank" rel="noopener" aria-label="Visit srphysics.lk">
   <span class="sr-ico"><svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.7 3.9 5.7 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.7-3.9-9S9.4 5.7 12 3z"/></svg></span>
@@ -1588,7 +1644,7 @@ button{font:inherit;cursor:pointer}
             <span class="emtt-pill-type">PHYSICAL CLASS</span>
             
           </div>
-          <div class="emtt-loc-big">Sailing Pen · <span>Sailing Pen Institute</span></div>
+          <div class="emtt-loc-big">Sailing Pen · <span>Nugegoda</span></div>
         </div>
 
         <div class="emtt-grid">
@@ -1714,7 +1770,7 @@ button{font:inherit;cursor:pointer}
 </main>
 
 <div class="prog" id="prog"></div>
-<div class="slide-count" id="slideCount">1 / 24</div>
+<div class="slide-count" id="slideCount">1 / 25</div>
 <button class="nav-btn prev" id="prevBtn" aria-label="Previous slide" title="Previous slide">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
 </button>
