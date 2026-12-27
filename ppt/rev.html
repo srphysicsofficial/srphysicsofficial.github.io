@@ -737,6 +737,22 @@ button{font:inherit;cursor:pointer}
   letter-spacing:.01em;white-space:nowrap;text-shadow:0 8px 24px rgba(0,0,0,.22);
 }
 
+
+/* ===== 3 MAIN REVISION TIMETABLE SLIDES (KANDY / KURUNEGALA / GAMPAHA) ===== */
+.mr-start-banner{
+  margin:22px 0 6px;padding:16px 28px;border-radius:18px;text-align:center;
+  background:rgba(157,203,58,.18);border:2.5px solid var(--lime);
+  font:900 38px/1.2 "Noto Sans Sinhala",Montserrat,sans-serif;color:var(--ink);
+}
+.mr-two-grid{grid-template-columns:1fr 1fr;gap:28px;margin:20px 0 26px}
+.mr-slot{align-items:center;text-align:center;padding:36px 28px;gap:18px}
+.mr-slot .emtt-lbl{
+  font:900 40px/1.15 "Noto Sans Sinhala",Montserrat,sans-serif;
+  color:var(--ink);letter-spacing:-.01em;
+}
+.mr-slot-time{font:900 66px/1.05 Montserrat,sans-serif;color:var(--red);letter-spacing:-.02em;white-space:nowrap}
+.mr-slot-sub{font:700 24px/1.2 "Noto Sans Sinhala",Montserrat,sans-serif;color:var(--mut)}
+
 </style>
 </head>
 <body>
@@ -1630,14 +1646,17 @@ button{font:inherit;cursor:pointer}
   </div>
 </section>
 
-<!-- SLIDE 21: MAIN REVISION TIMETABLE -->
-<section class="slide s-split s-emtt" id="tt-main-rev" data-name="tt-main-rev" aria-label="2027 Main Revision Timetable">
+<!-- MAIN REVISION TIMETABLE: Kandy — Reliance -->
+<section class="slide s-split s-emtt" id="tt-mr-kandy" data-name="tt-mr-kandy" aria-label="2027 Main Revision — Kandy Reliance">
   <div class="stage split emtt-stage">
     <header class="top-hdr anim" style="--i:0">
       <div class="top-hdr-l">
         <span class="tag red">2027 REVISION</span>
         <span class="tag em-tag">MAIN REVISION</span>
-        <div class="top-hdr-titles"><h2>Main Revision</h2><p class="si">2027 A/L Physics · කාලසටහන</p></div>
+        <div class="top-hdr-titles">
+          <h2>Reliance</h2>
+          <p class="si">රිලයන්ස් · මහනුවර</p>
+        </div>
       </div>
       <div class="top-hdr-r">
         <div class="sr-badge">
@@ -1651,22 +1670,151 @@ button{font:inherit;cursor:pointer}
       <article class="emtt-card rev-tt-card anim" style="--i:1">
         <div class="emtt-card-head">
           <div class="emtt-badges">
-            <span class="emtt-pill-med">MAIN REVISION</span>
-            <span class="emtt-pill-type">2027 A/L</span>
+            <span class="emtt-pill-med">MAIN REVISION + FULL PAPER</span>
+            <span class="emtt-pill-type">KANDY</span>
           </div>
-          <div class="emtt-loc-big">Every <span>Wednesday</span></div>
+          <div class="emtt-loc-big">Reliance · <span>Kandy</span></div>
         </div>
 
-        <div class="emtt-grid rev-tt-single">
-          <div class="emtt-box emtt-rec rev-tt-hero-box">
-            <span class="emtt-lbl">සතිපතා පන්ති වේලාව</span>
-            <div class="rev-tt-day">සෑම බදාදාම · Every Wednesday</div>
-            <div class="rev-tt-time">07.00 AM</div>
+        <p class="mr-start-banner">ජනවාරි 05 සිට සෑම අඟහරුවාදාම</p>
+
+        <div class="emtt-grid mr-two-grid">
+          <div class="emtt-box emtt-start mr-slot">
+            <span class="emtt-lbl">MAIN REVISION පන්තිය</span>
+            <div class="mr-slot-time">7.00 AM – 1.00 PM</div>
+            <div class="mr-slot-sub">උදෑසන 7.00 සිට දහවල් 1.00 දක්වා</div>
+          </div>
+          <div class="emtt-box emtt-rec mr-slot">
+            <span class="emtt-lbl">FULL PAPER පන්තිය</span>
+            <div class="mr-slot-time">1.30 PM – 6.30 PM</div>
+            <div class="mr-slot-sub">දහවල් 1.30 සිට සවස 6.30 දක්වා</div>
           </div>
         </div>
 
         <div class="week emtt-week" aria-hidden="true">
-          <span>ඉරිදා</span><span>සඳුදා</span><span>අඟහ</span><span class="on">බදාදා</span><span>බ්&zwj;රහස්</span><span>සිකු</span><span>සෙන</span>
+          <span class="">ඉරිදා</span><span class="">සඳුදා</span><span class="on">අඟහ</span><span class="">බදාදා</span><span class="">බ්‍රහස්</span><span class="">සිකු</span><span class="">සෙන</span>
+        </div>
+      </article>
+
+      <div class="emtt-teacher anim" style="--i:2">
+        <div class="who">
+          <img src="assets/teacher-avatar.webp" alt="">
+          <div><b>Shamil Rathnayake</b><span>Electrical &amp; Electronic Engineer · A-Level Physics</span></div>
+        </div>
+        <div class="emtt-hotline-lg">Hotline: <b>077 30 90 910</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAIN REVISION TIMETABLE: Kurunegala — SIYATHMIN -->
+<section class="slide s-split s-emtt" id="tt-mr-kurunegala" data-name="tt-mr-kurunegala" aria-label="2027 Main Revision — Kurunegala SIYATHMIN">
+  <div class="stage split emtt-stage">
+    <header class="top-hdr anim" style="--i:0">
+      <div class="top-hdr-l">
+        <span class="tag red">2027 REVISION</span>
+        <span class="tag em-tag">MAIN REVISION</span>
+        <div class="top-hdr-titles">
+          <h2 class="siy-mega">SIYATHMIN</h2>
+          <p class="si">සියත්මින් · කුරුණෑගල</p>
+        </div>
+      </div>
+      <div class="top-hdr-r">
+        <div class="sr-badge">
+          <span class="sr-ico"><svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.7 3.9 5.7 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.7-3.9-9S9.4 5.7 12 3z"/></svg></span>
+          <span>srphysics.lk</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="emtt-body">
+      <article class="emtt-card rev-tt-card anim" style="--i:1">
+        <div class="emtt-card-head">
+          <div class="emtt-badges">
+            <span class="emtt-pill-med">MAIN REVISION + FULL PAPER</span>
+            <span class="emtt-pill-type">KURUNEGALA</span>
+          </div>
+          <div class="emtt-loc-big">SIYATHMIN · <span>Kurunegala</span></div>
+        </div>
+
+        <p class="mr-start-banner">ජනවාරි 06 සිට සෑම බදාදාම</p>
+
+        <div class="emtt-grid mr-two-grid">
+          <div class="emtt-box emtt-start mr-slot">
+            <span class="emtt-lbl">MAIN REVISION පන්තිය</span>
+            <div class="mr-slot-time">7.00 AM – 1.00 PM</div>
+            <div class="mr-slot-sub">උදෑසන 7.00 සිට දහවල් 1.00 දක්වා</div>
+          </div>
+          <div class="emtt-box emtt-rec mr-slot">
+            <span class="emtt-lbl">FULL PAPER පන්තිය</span>
+            <div class="mr-slot-time">1.30 PM – 6.30 PM</div>
+            <div class="mr-slot-sub">දහවල් 1.30 සිට සවස 6.30 දක්වා</div>
+          </div>
+        </div>
+
+        <div class="week emtt-week" aria-hidden="true">
+          <span class="">ඉරිදා</span><span class="">සඳුදා</span><span class="">අඟහ</span><span class="on">බදාදා</span><span class="">බ්‍රහස්</span><span class="">සිකු</span><span class="">සෙන</span>
+        </div>
+      </article>
+
+      <div class="emtt-teacher anim" style="--i:2">
+        <div class="who">
+          <img src="assets/teacher-avatar.webp" alt="">
+          <div><b>Shamil Rathnayake</b><span>Electrical &amp; Electronic Engineer · A-Level Physics</span></div>
+        </div>
+        <div class="emtt-hotline-lg">Hotline: <b>077 30 90 910</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAIN REVISION TIMETABLE: Gampaha — Nenik -->
+<section class="slide s-split s-emtt" id="tt-mr-gampaha" data-name="tt-mr-gampaha" aria-label="2027 Main Revision — Gampaha Nenik">
+  <div class="stage split emtt-stage">
+    <header class="top-hdr anim" style="--i:0">
+      <div class="top-hdr-l">
+        <span class="tag red">2027 REVISION</span>
+        <span class="tag em-tag">MAIN REVISION</span>
+        <div class="top-hdr-titles">
+          <h2>Nenik</h2>
+          <p class="si">නැණික් · ගම්පහ</p>
+        </div>
+      </div>
+      <div class="top-hdr-r">
+        <div class="sr-badge">
+          <span class="sr-ico"><svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.7 3.9 5.7 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.7-3.9-9S9.4 5.7 12 3z"/></svg></span>
+          <span>srphysics.lk</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="emtt-body">
+      <article class="emtt-card rev-tt-card anim" style="--i:1">
+        <div class="emtt-card-head">
+          <div class="emtt-badges">
+            <span class="emtt-pill-med">MAIN REVISION + FULL PAPER</span>
+            <span class="emtt-pill-type">GAMPAHA</span>
+          </div>
+          <div class="emtt-loc-big">Nenik · <span>Gampaha</span></div>
+        </div>
+
+        <p class="mr-start-banner">ජනවාරි 08 සිට සෑම සිකුරාදාම</p>
+
+        <div class="emtt-grid mr-two-grid">
+          <div class="emtt-box emtt-start mr-slot">
+            <span class="emtt-lbl">MAIN REVISION පන්තිය</span>
+            <div class="mr-slot-time">7.00 AM – 1.00 PM</div>
+            <div class="mr-slot-sub">උදෑසන 7.00 සිට දහවල් 1.00 දක්වා</div>
+          </div>
+          <div class="emtt-box emtt-rec mr-slot">
+            <span class="emtt-lbl">FULL PAPER පන්තිය</span>
+            <div class="mr-slot-time">1.30 PM – 6.30 PM</div>
+            <div class="mr-slot-sub">දහවල් 1.30 සිට සවස 6.30 දක්වා</div>
+          </div>
+        </div>
+
+        <div class="week emtt-week" aria-hidden="true">
+          <span class="">ඉරිදා</span><span class="">සඳුදා</span><span class="">අඟහ</span><span class="">බදාදා</span><span class="">බ්‍රහස්</span><span class="on">සිකු</span><span class="">සෙන</span>
         </div>
       </article>
 
@@ -1758,7 +1906,7 @@ button{font:inherit;cursor:pointer}
 </main>
 
 <div class="prog" id="prog"></div>
-<div class="slide-count" id="slideCount">1 / 22</div>
+<div class="slide-count" id="slideCount">1 / 24</div>
 <button class="nav-btn prev" id="prevBtn" aria-label="Previous slide" title="Previous slide">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
 </button>
